@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Nocturne Observatory — Solstice Escape Mystery</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230d111a' stroke='%23f2cf83' stroke-width='2.5'/%3E%3Cpath d='M19 8a8 8 0 1 0 5 14 6.5 6.5 0 0 1-5-14z' fill='%23f2cf83'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="app-shell">
+    <section id="observatory-stage" aria-label="The Nocturne Observatory Chamber">
+      <img
+        id="room-backdrop-closed"
+        class="room-backdrop"
+        src="./assets/room-closed.jpg"
+        alt="Locked Victorian astronomical observatory with skylight constellations, iron strongbox, brass clock, and geared vault door"
+        draggable="false"
+      />
+      <img
+        id="room-backdrop-open"
+        class="room-backdrop is-hidden"
+        src="./assets/room-open.jpg"
+        alt="Unsealed observatory vault door opening onto a golden dawn aurora balcony above the clouds"
+        draggable="false"
+      />
+
+      <svg
+        id="room-overlay-svg"
+        viewBox="0 0 1344 756"
+        preserveAspectRatio="xMidYMid meet"
+        aria-hidden="true"
+      ></svg>
+
+      <canvas id="atmosphere-canvas" width="1280" height="720" aria-hidden="true"></canvas>
+
+      <div id="hotspot-layer" role="group" aria-label="Observatory interactive objects"></div>
+
+      <header id="hud-topbar">
+        <div id="title-plaque">
+          <span class="plaque-eyebrow">SOLSTICE LOCKDOWN · MDCCCXCVII</span>
+          <h1 class="plaque-title">THE NOCTURNE OBSERVATORY</h1>
+        </div>
+
+        <div id="status-strip" role="toolbar" aria-label="Vault seals and observatory controls">
+          <div id="seal-tracker" title="Disengage all three celestial seals to unseal the Solstice Vault">
+            <span class="seal-label">SEALS</span>
+            <span class="seal-pips" id="seal-pips-hud">
+              <span class="seal-pip" data-seal="1"></span>
+              <span class="seal-pip" data-seal="2"></span>
+              <span class="seal-pip" data-seal="3"></span>
+            </span>
+            <strong id="seal-count-text">0 / 3</strong>
+          </div>
+
+          <button type="button" id="btn-hint" class="hud-btn" title="Available once the room has stalled (H)">
+            <span class="hint-ring" id="hint-meter-dot"></span>
+            <span id="hint-btn-label">HINT</span>
+          </button>
+
+          <button type="button" id="btn-sound" class="hud-btn" aria-pressed="true" title="Toggle clockwork &amp; brass foley (M)">
+            <span id="sound-btn-label">SOUND ON</span>
+          </button>
+
+          <button type="button" id="btn-reset" class="hud-btn hud-btn-subtle" title="Reset observatory (R)">
+            RESET
+          </button>
+        </div>
+      </header>
+
+      <div id="hotspot-tooltip" class="is-hidden" role="tooltip"></div>
+      <div id="inspector-layer" aria-live="polite"></div>
+      <div id="toast-banner" class="is-hidden" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer id="inventory-dock" aria-label="Recovered artifacts and astronomer chronicle">
+      <div id="inventory-section">
+        <div class="dock-heading-row">
+          <span class="dock-heading">INVENTORY · RECOVERED ARTIFACTS</span>
+          <span id="equipped-indicator" class="equipped-pill">HANDS FREE · CLICK ITEM TO EQUIP</span>
+        </div>
+        <div id="inventory-slots" role="list"></div>
+      </div>
+
+      <div id="chronicle-section">
+        <div class="dock-heading-row">
+          <span class="dock-heading">ASTRONOMER'S LOG</span>
+          <span id="timer-readout" class="timer-pill">00:00</span>
+        </div>
+        <p id="chronicle-text">
+          Three celestial seals bar the Solstice Vault. Inspect the brass spyglass, slate blackboard, and skylight above.
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

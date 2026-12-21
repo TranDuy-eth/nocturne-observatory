@@ -11,7 +11,7 @@ export const ARTIFACTS = Object.freeze([
     shortName: 'Starlight Lens',
     subtitle: 'Achromatic Skylight Doublet',
     description:
-      'Unscrewed from the brass spyglass. Magnifies the high leaded skylight panes so faint constellation star-counts resolve clearly.',
+      'Pocketed from the observatory eyepiece case. Magnifies the high leaded skylight panes so faint constellation star-counts resolve clearly.',
   },
   {
     id: 'brass_key',
@@ -56,7 +56,7 @@ export const ARTIFACTS = Object.freeze([
     shortName: 'Syzygy Plate',
     subtitle: 'Three-Ring Vault Law',
     description:
-      'Outer Luna = Desk Chart Lunar Azimuth (240°). Middle Solis = Brass Orrery Arm (120°). Inner Umbra = Opposite Luna (Luna − 180° = 60°).',
+      'Outer Luna = Desk Chart Lunar Azimuth (240°). Middle Solis = Brass Orrery Arm (120°). Inner Umbra = Opposite Luna (Luna − 180°).',
   },
 ]);
 

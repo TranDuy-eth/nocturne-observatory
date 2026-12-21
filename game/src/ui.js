@@ -152,7 +152,7 @@ export class UIController {
       const id = btn.dataset.hotspotId;
       const spot = ROOM_HOTSPOTS.find((s) => s.id === id);
       const resolved =
-        (id === 'spyglass' && state.inventory.includes('starlight_lens')) ||
+        (id === 'spyglass' && state.spyglassInspected) ||
         (id === 'bookshelf' && state.inventory.includes('brass_key')) ||
         (id === 'mahogany_chest' && state.mahoganyChestUnlocked) ||
         (id === 'skylight' && state.skylightRevealed) ||

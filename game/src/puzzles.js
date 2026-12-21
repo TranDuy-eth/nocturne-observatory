@@ -43,12 +43,10 @@ export function inspectHotspot(hotspotId, callbacks = {}) {
 
   switch (hotspotId) {
     case 'spyglass': {
-      const firstPickup = collectArtifact(
-        'starlight_lens',
-        'Recovered the Silver Starlight Lens from the spyglass! Barrel note mentions De Motu Stellarum beside the ladder.',
-      );
-      if (firstPickup) {
+      collectArtifact('starlight_lens');
+      if (!cur.spyglassInspected) {
         soundEngine.playArtifactPickup();
+        recordProgressPulse();
         updateRoomState({ spyglassInspected: true });
       } else {
         soundEngine.playBrassClick(1.06);
@@ -56,10 +54,9 @@ export function inspectHotspot(hotspotId, callbacks = {}) {
       openClueCard(
         'DRAFTING TABLE · REFRACTING INSTRUMENT',
         'Brass Refracting Spyglass',
-        firstPickup
-          ? 'The silver achromatic eyepiece unscrews smoothly into your palm — Silver Starlight Lens added to inventory.'
-          : 'The eyepiece socket stands empty; you already carry the Silver Starlight Lens.',
+        'Its silver eyepiece doublet matches the Silver Starlight Lens in your pocket, angled toward the high leaded skylight.',
         '<strong>Barrel Engraving:</strong> <em>“Hold the silver doublet toward the high skylight glass to resolve the three solstice constellations. My chest key sleeps inside the hollow crimson spine of De Motu Stellarum beside the ladder’s crown.”</em>',
+        'Spyglass engraving noted: De Motu Stellarum beside the brass ladder hides the Mahogany Chest key.',
       );
       return;
     }

@@ -84,7 +84,7 @@ export function submitKeypadSequence(onSealUnlocked) {
           title: 'Plinth Strongbox Unsealed (4 · 7 · 3 · 8)',
           body: 'Four heavy iron tumblers drop into alignment. Inside the velvet-lined strongbox lie the two final components for the Solstice Vault:',
           parchment:
-            '<strong>Recovered:</strong> <em>Gilded Sun-Dial Pointer</em> &amp; <em>Eclipse Alignment Plate</em>.<br/><strong>Three-Ring Syzygy Law:</strong> Align <strong>Outer Luna (240°)</strong> from the Desk Chart, <strong>Middle Solis (120°)</strong> from the Brass Orrery, and <strong>Inner Umbra</strong> directly opposite Luna (<strong>240° − 180° = 60°</strong>).',
+            '<strong>Recovered:</strong> <em>Gilded Sun-Dial Pointer</em> &amp; <em>Eclipse Alignment Plate</em>.<br/><strong>Three-Ring Syzygy Law:</strong> Align <strong>Outer Luna (240°)</strong> from the Desk Chart, <strong>Middle Solis (120°)</strong> from the Brass Orrery, and <strong>Inner Umbra</strong> directly opposite Luna (<strong>Luna − 180°</strong>).',
         },
       },
     });

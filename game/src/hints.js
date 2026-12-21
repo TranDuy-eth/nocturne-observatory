@@ -38,10 +38,10 @@ export function recordUnproductiveAttempt() {
 
 export function buildContextualStageHints(state) {
   if (!state.seals.seal1) {
-    if (!state.inventory.includes('starlight_lens')) {
+    if (!state.spyglassInspected && !state.inventory.includes('brass_key')) {
       return [
-        'Examine the Brass Spyglass on the right drafting table — its silver eyepiece lens unscrews cleanly.',
-        'The spyglass barrel also carries an engraving pointing to a hollow red volume beside the brass ladder.',
+        'Examine the Brass Spyglass on the right drafting table — an engraving runs along its drawtube.',
+        'The spyglass barrel engraving points to a hollow crimson volume beside the brass ladder’s upper rung.',
       ];
     }
     if (!state.inventory.includes('brass_key')) {

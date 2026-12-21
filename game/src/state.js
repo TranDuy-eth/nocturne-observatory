@@ -34,7 +34,7 @@ export function createInitialRoomState(nowMs = Date.now()) {
       seal2: false,
       seal3: false,
     },
-    inventory: [],
+    inventory: ['starlight_lens'],
     usedArtifacts: [],
     equippedArtifactId: null,
     keypadInput: '',
@@ -47,7 +47,7 @@ export function createInitialRoomState(nowMs = Date.now()) {
     },
     activeInspector: null, // null | { type: 'clue' | 'keypad' | 'astrolabe' | 'victory', payload?: any }
     chronicle:
-      'Three celestial seals bar the Solstice Vault. Inspect the brass spyglass, slate blackboard, and skylight above.',
+      'Three celestial seals bar the Solstice Vault (MDCCCXCVII). Every instrument in this chamber answers another.',
   };
 }
 
@@ -195,7 +195,7 @@ export function applyShotState(shotParam, nowMs = Date.now()) {
       },
       activeInspector: { type: 'astrolabe' },
       chronicle:
-        'Outer Luna (240°) and Middle Solis (120°) locked in detent. Align Inner Umbra opposite Luna (60°) to unseal the vault.',
+        'Outer Luna (240°) and Middle Solis (120°) locked in detent. Deduce Inner Umbra (Luna − 180°) to unseal the vault.',
     };
   } else if (shotParam === '4' || shotParam === 'escaped' || shotParam === 'end') {
     state = {

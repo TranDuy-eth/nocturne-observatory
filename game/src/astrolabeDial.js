@@ -232,25 +232,25 @@ export function renderAstrolabeInspectorDom(state, onClose, onVaultEscaped) {
           <span class="syzygy-glyph">⊕</span>
           <div class="syzygy-row-body">
             <span class="syzygy-row-heading">INNER RING — LAW OF SYZYGY</span>
-            Blackboard Theorem: <em>Umbra = Luna − 180°</em> (opposite meridian, bisecting 0° &amp; 120° = <strong>60°</strong>).
+            Blackboard Theorem: <em>Umbra = Luna − 180°</em> (directly opposite Luna across the meridian: <strong>?° ⊕</strong>).
           </div>
         </div>
 
         <svg viewBox="0 0 300 94" style="width:100%;height:88px;margin-top:4px;border-radius:7px;background:rgba(29,22,12,0.08);border:1px solid rgba(126,89,31,0.28);" aria-hidden="true">
-          <circle cx="64" cy="47" r="34" fill="none" stroke="#7d581e" stroke-width="1.3" stroke-dasharray="3 2"/>
-          <line x1="64" y1="9" x2="64" y2="85" stroke="rgba(90,60,20,0.35)" stroke-width="1"/>
-          <line x1="26" y1="47" x2="102" y2="47" stroke="rgba(90,60,20,0.35)" stroke-width="1"/>
-          <!-- Opposition axis 240 deg (Luna) <-> 60 deg (Umbra) -->
-          <line x1="35" y1="64" x2="93" y2="30" stroke="#5b220d" stroke-width="1.8" stroke-dasharray="4 2"/>
+          <circle cx="60" cy="47" r="33" fill="none" stroke="#7d581e" stroke-width="1.3" stroke-dasharray="3 2"/>
+          <line x1="60" y1="10" x2="60" y2="84" stroke="rgba(90,60,20,0.35)" stroke-width="1"/>
+          <line x1="23" y1="47" x2="97" y2="47" stroke="rgba(90,60,20,0.35)" stroke-width="1"/>
+          <!-- Opposition axis 240 deg (Luna) <-> ? deg (Umbra = Luna - 180) -->
+          <line x1="31" y1="64" x2="89" y2="30" stroke="#5b220d" stroke-width="1.8" stroke-dasharray="4 2"/>
           <!-- Solis 120 deg vector -->
-          <line x1="64" y1="47" x2="93" y2="64" stroke="#186852" stroke-width="2"/>
-          <circle cx="35" cy="64" r="4" fill="#1b2232"/><text x="14" y="77" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#3a1c0a">240°☾</text>
-          <circle cx="93" cy="30" r="4" fill="#8b3214"/><text x="97" y="27" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#5b220d">60°⊕</text>
-          <circle cx="93" cy="64" r="4" fill="#186852"/><text x="97" y="73" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#134e3d">120°☉</text>
-          <text x="144" y="31" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#3a200b">Meridian Diagram</text>
-          <text x="144" y="48" font-family="Consolas,monospace" font-size="9.5" fill="#4e3314">☾ Luna  : 240° WSW</text>
-          <text x="144" y="63" font-family="Consolas,monospace" font-size="9.5" fill="#134e3d">☉ Solis : 120° ESE</text>
-          <text x="144" y="78" font-family="Consolas,monospace" font-size="9.5" font-weight="700" fill="#6b230d">⊕ Umbra :  60° ENE</text>
+          <line x1="60" y1="47" x2="89" y2="64" stroke="#186852" stroke-width="2"/>
+          <circle cx="31" cy="64" r="4" fill="#1b2232"/><text x="10" y="77" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#3a1c0a">240°☾</text>
+          <circle cx="89" cy="30" r="4" fill="none" stroke="#8b3214" stroke-width="1.8"/><text x="94" y="27" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#5b220d">?° ⊕</text>
+          <circle cx="89" cy="64" r="4" fill="#186852"/><text x="94" y="73" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#134e3d">120°☉</text>
+          <text x="136" y="30" font-family="Georgia,serif" font-size="10.8" font-weight="700" fill="#3a200b">Meridian Deduction</text>
+          <text x="136" y="47" font-family="Consolas,monospace" font-size="9.2" fill="#4e3314">☾ Luna  : 240° WSW</text>
+          <text x="136" y="62" font-family="Consolas,monospace" font-size="9.2" fill="#134e3d">☉ Solis : 120° ESE</text>
+          <text x="136" y="77" font-family="Consolas,monospace" font-size="9.2" font-weight="700" fill="#6b230d">⊕ Umbra : ?° (Luna−180°)</text>
         </svg>
       </div>
 

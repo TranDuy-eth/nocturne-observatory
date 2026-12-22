@@ -1,11 +1,94 @@
-// Non-obstructive inspector cards, hotspot DOM projection, toast notifications, and side-pinned victory plaque.
+// Inventory dock, hotspots, HUD & victory plaque.
+export function renderInventoryDock(slotsEl, badgeEl, state, onClick) {
+  if (!slotsEl) return;
 
-import { ROOM_HOTSPOTS, STAGE_HEIGHT, STAGE_WIDTH } from './roomData.js';
-import { countUnlockedSeals, updateRoomState } from './state.js';
-import { isRoomStalled } from './hints.js';
-import { soundEngine } from './audio.js';
-import { renderKeypadInspectorDom } from './starKeypad.js';
-import { renderAstrolabeInspectorDom } from './astrolabeDial.js';
+  const equipped = getEquippedArtifact(state);
+  if (badgeEl) {
+    if (equipped) {
+      badgeEl.textContent = `ACTIVE: ${equipped.name.toUpperCase()} [CLICK TARGET]`;
+      badgeEl.classList.add('has-item');
+    } else {
+      badgeEl.textContent = `RECOVERED ${state.inventory.length} / ${ARTIFACTS.length} · [1-6] EQUIP`;
+      badgeEl.classList.remove('has-item');
+    }
+  }
+
+  slotsEl.innerHTML = '';
+  for (let i = 0; i < ARTIFACTS.length; i++) {
+    const artifactId = state.inventory[i] ?? null;
+    const artifact = artifactId ? getArtifactById(artifactId) : null;
+    const isEquipped = Boolean(artifactId && state.equippedArtifactId === artifactId);
+    const isUsed = Boolean(artifactId && state.usedArtifacts.includes(artifactId));
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('role', 'listitem');
+    btn.dataset.slotIndex = String(i);
+    if (artifact) btn.dataset.artifactId = artifact.id;
+
+    btn.className = [
+      'inv-slot',
+      artifact ? 'is-collected' : 'is-empty',
+      isEquipped ? 'is-equipped' : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+
+    btn.title = artifact
+      ? `${artifact.name} — ${artifact.description}`
+      : `Empty Artifact Slot [${i + 1}]`;
+
+    btn.innerHTML = `
+      <span class="inv-hotkey">${isUsed ? '✓' : i + 1}</span>
+      <span class="inv-icon-wrap">${renderArtifactSvgIcon(artifactId)}</span>
+      <span class="inv-item-label">${artifact ? artifact.shortName : 'Unclaimed'}</span>
+    `;
+
+    if (artifact) {
+      btn.addEventListener('click', () => onClick(i));
+    } else {
+      btn.disabled = true;
+    }
+    slotsEl.appendChild(btn);
+  }
+}
+
+import {
+  ARTIFACTS,
+  getArtifactById,
+  renderArtifactSvgIcon,
+  ROOM_HOTSPOTS,
+  STAGE_HEIGHT,
+  STAGE_WIDTH,
+} from './puzzles.js';
+import { countUnlockedSeals, equipArtifact, updateRoomState } from './state.js';
+import { isRoomStalled, soundEngine } from './hintsAndAudio.js';
+import { renderBrassKeypad } from './keypad.js';
+import { renderAstrolabeDial } from './astrolabe.js';
+
+export function getEquippedArtifact(state) {
+  if (!state.equippedArtifactId) return null;
+  return getArtifactById(state.equippedArtifactId);
+}
+
+export function handleInventorySlotAction(slotIndex, state) {
+  const artifactId = state.inventory[slotIndex];
+  if (!artifactId) return null;
+  const artifact = getArtifactById(artifactId);
+  if (!artifact) return null;
+
+  soundEngine.playBrassClick(1.12);
+  const willEquip = state.equippedArtifactId !== artifactId;
+  equipArtifact(artifactId);
+
+  updateRoomState({
+    chronicle: willEquip
+      ? `Equipped ${artifact.name}: ${artifact.description}`
+      : `Stowed ${artifact.name}.`,
+  });
+
+  return artifact;
+}
 
 export function formatDurationClock(totalSeconds) {
   const mins = Math.floor(totalSeconds / 60);
@@ -111,11 +194,8 @@ export class UIController {
     card.setAttribute('role', 'dialog');
     card.setAttribute('aria-label', 'Solstice Vault Unsealed Victory Summary');
     card.innerHTML = `
-      <span class="victory-badge">SEALS 3 / 3 · ESCAPED</span>
-      <h2 class="inspector-title" style="margin-bottom:6px;">The Solstice Dawn</h2>
-      <p class="inspector-body-text" style="font-size:12.5px;margin-bottom:8px;">
-        All three bronze syzygy bolts retract into the stone arch, swinging the geared vault door open onto the dawn aurora balcony.
-      </p>
+      <span class="victory-badge">SEALS 3/3 · ESCAPED</span>
+      <h2 class="inspector-title victory-title">The Solstice Dawn</h2>
       <div class="victory-stats">
         <div class="victory-stat-box">
           <span class="stat-val">${formatDurationClock(state.elapsedSeconds)}</span>
@@ -131,23 +211,22 @@ export class UIController {
         </div>
       </div>
       <ul class="victory-checklist">
-        <li>✓ Seal I · Astrologer’s Mahogany Chest</li>
-        <li>✓ Seal II · Skylight &amp; Clock Keypad (4738)</li>
-        <li>✓ Seal III · Syzygy Astrolabe (240°·120°·60°)</li>
+        <li>✓ I · Mahogany Chest</li>
+        <li>✓ II · Strongbox (4738)</li>
+        <li>✓ III · Syzygy (240°·120°·60°)</li>
       </ul>
-      <button type="button" class="action-btn-primary" id="btn-play-again">PLAY AGAIN [R]</button>
+      <button type="button" class="action-btn-primary victory-btn" id="btn-play-again">PLAY AGAIN [R]</button>
     `;
     card.querySelector('#btn-play-again').addEventListener('click', () => this.cb.onReset());
     return card;
   }
 
   syncHudAndInspectors(state, nowMs = Date.now()) {
-    // Backdrop switch (closed vault vs open sunrise aurora balcony)
-    this.el.backdropClosed.classList.toggle('is-hidden', state.vaultUnsealed);
-    this.el.backdropOpen.classList.toggle('is-hidden', !state.vaultUnsealed);
+    // 100% same-room continuity: keep #room-backdrop-closed ALWAYS visible!
+    this.el.backdropClosed.classList.remove('is-hidden');
+    this.el.vaultPortalWindow.classList.toggle('is-hidden', !state.vaultUnsealed);
     this.el.hotspotLayer.classList.toggle('is-hidden', state.vaultUnsealed);
 
-    // Hotspot completion & target-item affordance states
     this.el.hotspotLayer.querySelectorAll('.room-hotspot').forEach((btn) => {
       const id = btn.dataset.hotspotId;
       const spot = ROOM_HOTSPOTS.find((s) => s.id === id);
@@ -164,7 +243,6 @@ export class UIController {
       );
     });
 
-    // Top Seal pips & counter
     const unlockedCount = countUnlockedSeals(state);
     this.el.sealCountText.textContent = state.vaultUnsealed ? '3 / 3 OPEN' : `${unlockedCount} / 3`;
     this.el.sealPipsHud.querySelectorAll('.seal-pip').forEach((pip) => {
@@ -172,20 +250,16 @@ export class UIController {
       pip.classList.toggle('is-unlocked', Boolean(state.seals[`seal${idx}`]));
     });
 
-    // Stall-gated Hint button status
     const stalled = isRoomStalled(state, nowMs);
     this.el.btnHint.classList.toggle('hint-ready', stalled);
-    this.el.hintBtnLabel.textContent = stalled ? 'HINT READY' : 'HINT';
+    this.el.hintBtnLabel.textContent = stalled ? 'HINT READY' : 'HINT · STALL-LOCKED';
 
-    // Sound toggle
     this.el.soundBtnLabel.textContent = state.soundEnabled ? 'SOUND ON' : 'MUTED';
     this.el.btnSound.setAttribute('aria-pressed', String(state.soundEnabled));
 
-    // Chronicle & timer
     this.el.chronicleText.textContent = state.chronicle;
     this.el.timerReadout.textContent = formatDurationClock(state.elapsedSeconds);
 
-    // Inspector modal reconciliation
     const sig = JSON.stringify({
       ins: state.activeInspector,
       kp: state.keypadInput,
@@ -203,17 +277,20 @@ export class UIController {
       return;
     }
 
-    layer.classList.toggle('is-active', state.activeInspector.type !== 'victory');
+    layer.classList.toggle(
+      'is-active',
+      state.activeInspector.type !== 'victory' && state.activeInspector.type !== 'astrolabe',
+    );
 
     if (state.activeInspector.type === 'clue') {
       layer.appendChild(this.renderClueCardDom(state.activeInspector.payload));
     } else if (state.activeInspector.type === 'keypad') {
       layer.appendChild(
-        renderKeypadInspectorDom(state, () => this.closeInspector(), this.cb.onSealPulse),
+        renderBrassKeypad(state, () => this.closeInspector(), this.cb.onSealPulse),
       );
     } else if (state.activeInspector.type === 'astrolabe') {
       layer.appendChild(
-        renderAstrolabeInspectorDom(state, () => this.closeInspector(), this.cb.onVaultEscaped),
+        renderAstrolabeDial(state, () => this.closeInspector(), this.cb.onVaultEscaped),
       );
     } else if (state.activeInspector.type === 'victory') {
       layer.appendChild(this.renderVictoryPlaqueDom(state));

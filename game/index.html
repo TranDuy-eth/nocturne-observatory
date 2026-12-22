@@ -3,27 +3,38 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Nocturne Observatory — Solstice Escape Mystery</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230d111a' stroke='%23f2cf83' stroke-width='2.5'/%3E%3Cpath d='M19 8a8 8 0 1 0 5 14 6.5 6.5 0 0 1-5-14z' fill='%23f2cf83'/%3E%3C/svg%3E" />
+  <title>The Nocturne Observatory — Solstice Escape Room</title>
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" href="data:," />
 </head>
 <body>
   <main id="app-shell">
-    <section id="observatory-stage" aria-label="The Nocturne Observatory Chamber">
+    <section id="single-room-observatory-stage" aria-label="The Nocturne Observatory single-room chamber">
+      <svg class="clip-defs" width="0" height="0" aria-hidden="true">
+        <defs>
+          <clipPath id="vault-arch-clip" clipPathUnits="objectBoundingBox">
+            <path d="M 0.3981 0.7778 L 0.3981 0.4616 A 0.1019 0.1865 0 0 1 0.6019 0.4616 L 0.6019 0.7778 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
       <img
         id="room-backdrop-closed"
         class="room-backdrop"
         src="./assets/room-closed.jpg"
-        alt="Locked Victorian astronomical observatory with skylight constellations, iron strongbox, brass clock, and geared vault door"
+        alt="Locked Victorian astronomical observatory with skylight constellations, chalkboard cipher, plinth strongbox, brass clock, and geared vault door"
         draggable="false"
       />
-      <img
-        id="room-backdrop-open"
-        class="room-backdrop is-hidden"
-        src="./assets/room-open.jpg"
-        alt="Unsealed observatory vault door opening onto a golden dawn aurora balcony above the clouds"
-        draggable="false"
-      />
+
+      <div id="vault-portal-window" class="is-hidden" aria-hidden="true">
+        <img
+          id="room-backdrop-open"
+          class="portal-aurora-img"
+          src="./assets/room-open.jpg"
+          alt="Golden dawn aurora balcony and spiral staircase revealed inside the stone vault archway"
+          draggable="false"
+        />
+      </div>
 
       <svg
         id="room-overlay-svg"
@@ -43,7 +54,7 @@
         </div>
 
         <div id="status-strip" role="toolbar" aria-label="Vault seals and observatory controls">
-          <div id="seal-tracker" title="Disengage all three celestial seals to unseal the Solstice Vault">
+          <div id="three-seal-vault-archway" title="Disengage all three celestial seals to unseal the Solstice Vault">
             <span class="seal-label">SEALS</span>
             <span class="seal-pips" id="seal-pips-hud">
               <span class="seal-pip" data-seal="1"></span>
@@ -53,12 +64,12 @@
             <strong id="seal-count-text">0 / 3</strong>
           </div>
 
-          <button type="button" id="btn-hint" class="hud-btn" title="Available once the room has stalled (H)">
+          <button type="button" id="btn-hint" class="hud-btn" title="Unlocks after 3 unproductive checks or 45s stall (H)">
             <span class="hint-ring" id="hint-meter-dot"></span>
-            <span id="hint-btn-label">HINT</span>
+            <span id="hint-btn-label">HINT · STALL-LOCKED</span>
           </button>
 
-          <button type="button" id="btn-sound" class="hud-btn" aria-pressed="true" title="Toggle clockwork &amp; brass foley (M)">
+          <button type="button" id="btn-sound" class="hud-btn" aria-pressed="true" title="Toggle clockwork and brass foley (M)">
             <span id="sound-btn-label">SOUND ON</span>
           </button>
 
@@ -77,7 +88,7 @@
       <div id="inventory-section">
         <div class="dock-heading-row">
           <span class="dock-heading">INVENTORY · RECOVERED ARTIFACTS</span>
-          <span id="equipped-indicator" class="equipped-pill">HANDS FREE · CLICK ITEM TO EQUIP</span>
+          <span id="equipped-indicator" class="equipped-pill">RECOVERED 1 / 6 · [1-6] EQUIP</span>
         </div>
         <div id="inventory-slots" role="list"></div>
       </div>

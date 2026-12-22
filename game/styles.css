@@ -1,14 +1,9 @@
 :root {
   --bg-obsidian: #090b10;
-  --bg-panel: rgba(13, 16, 24, 0.92);
-  --bg-panel-warm: rgba(20, 17, 14, 0.94);
   --brass-bright: #f2cf83;
   --brass-mid: #c99a49;
-  --brass-deep: #7a5720;
-  --verdigris: #3fc9a4;
   --emerald-glow: #50efb8;
   --crimson-seal: #df4d56;
-  --parchment: #f4ebd4;
   --parchment-ink: #251b10;
   --text-ivory: #f5efe2;
   --text-muted: #b7ad9a;
@@ -34,6 +29,13 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
+.clip-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
 #app-shell {
   width: 100vw;
   height: 100vh;
@@ -44,7 +46,7 @@ html, body {
   background: #07080c;
 }
 
-#observatory-stage {
+#single-room-observatory-stage {
   position: relative;
   width: min(100vw, calc((100vh - 80px) * 16 / 9));
   aspect-ratio: 16 / 9;
@@ -60,7 +62,28 @@ html, body {
   height: 100%;
   object-fit: fill;
   pointer-events: none;
-  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Archway-masked aurora dawn portal — preserves 100% of room-closed.jpg around it */
+#vault-portal-window {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  clip-path: url(#vault-arch-clip);
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portal-aurora-img {
+  position: absolute;
+  left: -9.45%;
+  top: 2.65%;
+  width: 94%;
+  height: 94%;
+  object-fit: fill;
+  pointer-events: none;
 }
 
 .is-hidden {
@@ -78,8 +101,13 @@ html, body {
   height: 100%;
 }
 
-#room-overlay-svg,
+#room-overlay-svg {
+  z-index: 4;
+  pointer-events: none;
+}
+
 #atmosphere-canvas {
+  z-index: 5;
   pointer-events: none;
 }
 
@@ -87,7 +115,6 @@ html, body {
   z-index: 6;
 }
 
-/* Interactive Hotspots */
 .room-hotspot {
   position: absolute;
   border: 1.5px solid transparent;
@@ -95,7 +122,7 @@ html, body {
   background: transparent;
   cursor: pointer;
   padding: 0;
-  transition: border-color 180ms ease, background-color 180ms ease, transform 150ms ease, box-shadow 180ms ease;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .room-hotspot::after {
@@ -142,9 +169,9 @@ html, body {
 /* Top Diegetic HUD */
 #hud-topbar {
   position: absolute;
-  top: 12px;
-  left: 14px;
-  right: 14px;
+  top: 10px;
+  left: 12px;
+  right: 12px;
   z-index: 12;
   display: flex;
   align-items: flex-start;
@@ -154,9 +181,9 @@ html, body {
 
 #title-plaque {
   pointer-events: auto;
-  padding: 7px 14px 8px;
-  background: linear-gradient(180deg, rgba(14, 17, 25, 0.9) 0%, rgba(10, 12, 18, 0.84) 100%);
-  border: 1.5px solid rgba(201, 154, 73, 0.72);
+  padding: 6px 13px 7px;
+  background: linear-gradient(180deg, rgba(14, 17, 25, 0.92) 0%, rgba(10, 12, 18, 0.86) 100%);
+  border: 1.5px solid rgba(201, 154, 73, 0.75);
   border-radius: 8px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 235, 185, 0.22);
 }
@@ -165,7 +192,7 @@ html, body {
   display: block;
   font-family: var(--font-mono);
   font-size: 9.5px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   color: var(--brass-mid);
   margin-bottom: 1px;
 }
@@ -184,26 +211,26 @@ html, body {
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
-#seal-tracker {
+#three-seal-vault-archway {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 12px;
-  background: rgba(12, 15, 22, 0.9);
-  border: 1.5px solid rgba(201, 154, 73, 0.72);
+  gap: 7px;
+  padding: 6px 11px;
+  background: rgba(12, 15, 22, 0.92);
+  border: 1.5px solid rgba(201, 154, 73, 0.76);
   border-radius: 8px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.58);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
 }
 
 .seal-label {
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 10.5px;
 }
 
 .seal-pips {
@@ -217,7 +244,7 @@ html, body {
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #ff8890, #a32029);
   border: 1px solid #f0a4a9;
-  box-shadow: 0 0 6px rgba(223, 77, 86, 0.75);
+  box-shadow: 0 0 6px rgba(223, 77, 86, 0.78);
   transition: all 320ms ease;
 }
 
@@ -236,18 +263,19 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 11px;
-  background: linear-gradient(180deg, rgba(24, 28, 39, 0.92) 0%, rgba(13, 16, 23, 0.92) 100%);
-  border: 1.5px solid rgba(201, 154, 73, 0.62);
+  padding: 6px 10px;
+  background: linear-gradient(180deg, rgba(24, 28, 39, 0.94) 0%, rgba(13, 16, 23, 0.94) 100%);
+  border: 1.5px solid rgba(201, 154, 73, 0.65);
   border-radius: 8px;
   color: var(--text-ivory);
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 10.8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   cursor: pointer;
+  white-space: nowrap;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.52);
-  transition: border-color 160ms ease, transform 120ms ease, background 160ms ease;
+  transition: border-color 160ms ease, transform 120ms ease;
 }
 
 .hud-btn:hover {
@@ -260,16 +288,17 @@ html, body {
 }
 
 .hud-btn-subtle {
-  border-color: rgba(183, 173, 154, 0.4);
+  border-color: rgba(183, 173, 154, 0.44);
   color: var(--text-muted);
 }
 
 .hint-ring {
-  width: 9px;
-  height: 9px;
+  width: 8.5px;
+  height: 8.5px;
   border-radius: 50%;
   background: #6f6a5e;
   border: 1.5px solid var(--brass-mid);
+  flex-shrink: 0;
   transition: all 240ms ease;
 }
 
@@ -284,7 +313,6 @@ html, body {
   box-shadow: 0 0 8px var(--emerald-glow);
 }
 
-/* Tooltip */
 #hotspot-tooltip {
   position: absolute;
   z-index: 15;
@@ -302,7 +330,6 @@ html, body {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
 }
 
-/* Toast Banner */
 #toast-banner {
   position: absolute;
   bottom: 14px;
@@ -316,13 +343,12 @@ html, body {
   color: var(--text-ivory);
   font-size: 13.5px;
   font-weight: 600;
-  letter-spacing: 0.02em;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.78);
   pointer-events: none;
   transition: opacity 220ms ease;
 }
 
-/* Inspector Layer — Off-center cards so the observatory stays visible */
+/* Inspector Layer */
 #inspector-layer {
   position: absolute;
   inset: 0;
@@ -332,17 +358,18 @@ html, body {
 
 #inspector-layer.is-active {
   pointer-events: auto;
-  background: radial-gradient(circle at 50% 50%, rgba(6, 8, 13, 0.12) 0%, rgba(6, 8, 13, 0.3) 100%);
+  background: radial-gradient(circle at 50% 50%, rgba(6, 8, 13, 0.08) 0%, rgba(6, 8, 13, 0.24) 100%);
 }
 
 .inspector-card {
   position: absolute;
-  background: linear-gradient(165deg, rgba(19, 22, 31, 0.96) 0%, rgba(11, 13, 19, 0.97) 100%);
+  pointer-events: auto;
+  background: linear-gradient(165deg, rgba(18, 22, 31, 0.95) 0%, rgba(10, 12, 18, 0.97) 100%);
   border: 2px solid var(--brass-mid);
   border-radius: 12px;
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 234, 184, 0.25);
   color: var(--text-ivory);
-  padding: 16px 18px;
+  padding: 13px 15px;
   animation: cardSettle 200ms cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
@@ -355,17 +382,17 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 9px;
-  margin-bottom: 11px;
+  gap: 8px;
+  padding-bottom: 7px;
+  margin-bottom: 9px;
   border-bottom: 1px solid rgba(201, 154, 73, 0.35);
 }
 
 .inspector-kicker {
   display: block;
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.15em;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
   color: var(--brass-mid);
   text-transform: uppercase;
 }
@@ -373,22 +400,23 @@ html, body {
 .inspector-title {
   margin: 2px 0 0;
   font-family: var(--font-serif);
-  font-size: 18px;
+  font-size: 16.5px;
   color: var(--brass-bright);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 
 .inspector-close {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 6px;
   border: 1px solid rgba(201, 154, 73, 0.55);
   background: rgba(25, 29, 40, 0.9);
   color: var(--brass-bright);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   line-height: 1;
+  flex-shrink: 0;
 }
 
 .inspector-close:hover {
@@ -397,9 +425,9 @@ html, body {
 }
 
 .clue-card-placement {
-  left: 64px;
+  left: 34px;
   top: 96px;
-  width: 420px;
+  width: 400px;
 }
 
 .clue-parchment {
@@ -407,11 +435,11 @@ html, body {
   color: var(--parchment-ink);
   border: 1.5px solid #9b7432;
   border-radius: 8px;
-  padding: 12px 14px;
-  margin: 10px 0;
+  padding: 11px 13px;
+  margin: 9px 0;
   font-family: var(--font-serif);
-  font-size: 13.5px;
-  line-height: 1.48;
+  font-size: 13px;
+  line-height: 1.46;
   box-shadow: inset 0 0 18px rgba(122, 87, 32, 0.18);
 }
 
@@ -420,24 +448,24 @@ html, body {
 }
 
 .inspector-body-text {
-  margin: 0 0 10px;
-  font-size: 13.5px;
-  line-height: 1.48;
+  margin: 0 0 9px;
+  font-size: 13px;
+  line-height: 1.45;
   color: #e6dfd0;
 }
 
 .action-btn-primary {
   width: 100%;
-  padding: 9px 14px;
-  margin-top: 8px;
+  padding: 8px 12px;
+  margin-top: 6px;
   border-radius: 8px;
   border: 1.5px solid var(--brass-bright);
   background: linear-gradient(180deg, #b88736 0%, #7d5618 100%);
   color: #fff9ec;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
@@ -446,30 +474,64 @@ html, body {
   filter: brightness(1.1);
 }
 
-/* 4-Digit Brass Celestial Keypad (Positioned below skylight so all 3 constellations remain visible) */
+/* Compact 4-Digit Brass Celestial Keypad — leaves skylight, strongbox, vault arch & clock visible */
 .keypad-card-placement {
-  left: 26px;
-  top: 182px;
-  width: 374px;
-  padding: 13px 15px 14px;
+  left: 14px;
+  top: 204px;
+  width: 306px;
+  padding: 11px 12px 11px;
   background: linear-gradient(170deg, #1b1815 0%, #100e0d 100%);
-  border: 2.5px solid #d4a44e;
+  border: 2.2px solid #d4a44e;
+}
+
+.keypad-bolt-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 9px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  background: rgba(12, 14, 19, 0.92);
+  border: 1px solid rgba(255, 184, 77, 0.48);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #ffd38a;
+}
+
+.keypad-bolt-bar.is-open {
+  border-color: var(--emerald-glow);
+  color: #a9ffe3;
+}
+
+.bolt-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffb84d;
+  box-shadow: 0 0 8px rgba(255, 184, 77, 0.85);
+}
+
+.keypad-bolt-bar.is-open .bolt-led {
+  background: var(--emerald-glow);
+  box-shadow: 0 0 10px var(--emerald-glow);
 }
 
 .keypad-window {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  padding: 9px 10px;
+  gap: 6px;
+  padding: 7px 8px;
   background: #090b10;
   border: 1.5px solid #8e6928;
   border-radius: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.9);
 }
 
 .keypad-digit-slot {
-  height: 44px;
+  height: 42px;
   border-radius: 6px;
   border: 1px solid rgba(212, 164, 78, 0.45);
   background: radial-gradient(circle at 50% 35%, #1d2230 0%, #0c0e14 100%);
@@ -477,7 +539,6 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  position: relative;
 }
 
 .keypad-digit-slot.is-filled {
@@ -492,14 +553,14 @@ html, body {
 
 .slot-roman {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 7.8px;
   color: var(--brass-mid);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
 }
 
 .slot-value {
   font-family: var(--font-mono);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
   color: var(--brass-bright);
   line-height: 1.1;
@@ -508,21 +569,21 @@ html, body {
 .keypad-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 6px;
 }
 
 .brass-key-btn {
-  height: 40px;
+  height: 36px;
   border-radius: 7px;
   border: 1.5px solid #cfa04c;
   background: linear-gradient(180deg, #4b391c 0%, #2a2010 100%);
   color: #fbe8bd;
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 3px 0 #171108, inset 0 1px 0 rgba(255, 236, 189, 0.35);
-  transition: transform 70ms ease, filter 120ms ease;
+  transition: transform 65ms ease, filter 110ms ease, box-shadow 65ms ease;
 }
 
 .brass-key-btn:hover {
@@ -531,255 +592,237 @@ html, body {
 
 .brass-key-btn:active,
 .brass-key-btn.is-pressed {
-  transform: translateY(2px);
+  transform: translateY(2.5px) scale(0.97);
   box-shadow: 0 1px 0 #171108;
 }
 
 .brass-key-btn.key-action-clear {
-  font-size: 11.5px;
-  letter-spacing: 0.08em;
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
   color: #f3b5b9;
   border-color: #a1585d;
 }
 
 .brass-key-btn.key-action-enter {
-  font-size: 11.5px;
-  letter-spacing: 0.08em;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
   background: linear-gradient(180deg, #216b56 0%, #134235 100%);
   border-color: var(--emerald-glow);
   color: #dcfff3;
 }
 
 .keypad-cipher-strip {
-  margin-top: 11px;
-  padding: 8px 11px;
-  border-radius: 7px;
+  margin-top: 8px;
+  padding: 6px 9px;
+  border-radius: 6px;
   background: rgba(244, 235, 212, 0.94);
   color: #261b0e;
   border: 1px solid #9d7635;
   font-family: var(--font-serif);
-  font-size: 12px;
-  line-height: 1.35;
-}
-
-/* Astrolabe Dual Layout — Flanks left & right so Center Vault Door & Emerald Seals I/II remain unobstructed */
-.astrolabe-dual-wrapper {
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  top: 78px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  pointer-events: none;
-}
-
-.astrolabe-clue-sheet {
-  position: relative;
-  width: 342px;
-  pointer-events: auto;
-  background: linear-gradient(168deg, #f6edd7 0%, #e1cda0 100%);
-  color: #23190d;
-  border: 2px solid #9e7531;
-  border-radius: 12px;
-  padding: 14px 15px;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.clue-sheet-kicker {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #6d4914;
-}
-
-.clue-sheet-title {
-  margin: 2px 0 8px;
-  font-family: var(--font-serif);
-  font-size: 18px;
-  color: #2a1808;
-  border-bottom: 1px solid rgba(110, 74, 20, 0.35);
-  padding-bottom: 6px;
-}
-
-.syzygy-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 7px 9px;
-  margin-bottom: 7px;
-  border-radius: 7px;
-  background: rgba(255, 251, 240, 0.66);
-  border: 1px solid rgba(126, 89, 31, 0.32);
-}
-
-.syzygy-glyph {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #1b2232;
-  color: var(--brass-bright);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  flex-shrink: 0;
-  border: 1px solid #b5893d;
-}
-
-.syzygy-row-body {
-  font-size: 12.2px;
-  line-height: 1.38;
-}
-
-.syzygy-row-heading {
-  display: block;
-  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 700;
-  color: #4f210c;
-  margin-bottom: 2px;
+  line-height: 1.32;
 }
 
-.syzygy-row-body strong {
-  color: #5b220d;
-  font-weight: 700;
-}
-
+/* Compact Horizontal Bronze Astrolabe — pinned far-right BELOW the Roman clock plaque */
 .astrolabe-dial-panel {
-  position: relative;
-  width: 432px;
-  pointer-events: auto;
-  background: linear-gradient(165deg, rgba(18, 21, 30, 0.96) 0%, rgba(10, 12, 18, 0.97) 100%);
-  border: 2.5px solid #d4a44e;
-  border-radius: 12px;
-  padding: 13px 15px 14px;
+  right: 14px;
+  top: 422px;
+  width: 368px;
+  padding: 9px 12px 10px;
+  background: linear-gradient(165deg, rgba(16, 20, 29, 0.96) 0%, rgba(9, 12, 18, 0.98) 100%);
+  border: 2.2px solid #d4a44e;
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.85);
+}
+
+.astrolabe-compact-hdr {
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.astrolabe-compact-hdr .inspector-title {
+  font-size: 14.5px;
+}
+
+.astrolabe-hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sync-gauge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(242, 207, 131, 0.14);
+  border: 1px solid var(--brass-mid);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--brass-bright);
+  white-space: nowrap;
+}
+
+.sync-gauge.is-synced {
+  background: rgba(80, 239, 184, 0.22);
+  border-color: var(--emerald-glow);
+  color: #b7ffea;
+}
+
+.astrolabe-compact-body {
+  display: grid;
+  grid-template-columns: 196px 1fr;
+  gap: 10px;
+  align-items: center;
 }
 
 .astrolabe-wheel-stage {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 2px 0 6px;
 }
 
 #astrolabe-wheel-svg {
-  width: 282px;
-  height: 282px;
+  width: 196px;
+  height: 196px;
   cursor: grab;
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.72));
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72));
 }
 
 #astrolabe-wheel-svg:active {
   cursor: grabbing;
 }
 
-.ring-controls-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 8px;
+.ring-rotor {
+  transform-box: view-box;
+  transform-origin: 180px 180px;
+  transition: transform 260ms cubic-bezier(0.22, 1.38, 0.36, 1);
+}
+
+.astrolabe-side-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ring-controls-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
 .ring-selector-card {
-  padding: 6px 8px;
+  padding: 5px 7px;
   border-radius: 7px;
-  background: rgba(24, 29, 41, 0.9);
+  background: rgba(24, 29, 41, 0.92);
   border: 1.5px solid rgba(201, 154, 73, 0.42);
-  text-align: center;
   cursor: pointer;
 }
 
 .ring-selector-card.is-selected {
   border-color: var(--brass-bright);
-  background: rgba(54, 43, 21, 0.72);
-  box-shadow: 0 0 12px rgba(242, 207, 131, 0.25);
+  background: rgba(54, 43, 21, 0.76);
+  box-shadow: 0 0 10px rgba(242, 207, 131, 0.24);
 }
 
 .ring-selector-card.is-aligned {
   border-color: var(--emerald-glow);
 }
 
+.ring-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3px;
+}
+
 .ring-name {
-  display: block;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 9px;
   color: var(--text-muted);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
 }
 
 .ring-deg {
-  display: block;
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--brass-bright);
-  margin: 2px 0 4px;
 }
 
 .ring-step-btns {
   display: flex;
-  justify-content: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 5px;
 }
 
 .ring-step-btn {
-  width: 28px;
-  height: 22px;
+  flex: 1;
+  height: 20px;
   border-radius: 4px;
   border: 1px solid var(--brass-mid);
   background: #231d14;
   color: var(--brass-bright);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   cursor: pointer;
+  transition: transform 90ms cubic-bezier(0.22, 1.4, 0.36, 1), background 120ms ease;
 }
 
 .ring-step-btn:hover {
   background: #3a2f1d;
 }
 
-/* Victory Plaque — Pinned cleanly to Right Stone Wall so Dawn Aurora & Vault Door stay 100% open */
+.ring-step-btn.is-detent-kick {
+  transform: scale(0.88);
+}
+
+.astrolabe-engage-btn {
+  margin-top: 2px;
+  padding: 7px 8px;
+  font-size: 10.5px;
+}
+
+/* Compact Upper-Right Victory Plaque — leaves arch, chalkboard, strongbox, clock & desk visible */
 .victory-plaque-card {
-  right: 24px;
-  top: 76px;
-  width: 312px;
-  background: linear-gradient(170deg, rgba(16, 21, 30, 0.94) 0%, rgba(10, 14, 20, 0.96) 100%);
+  right: 14px;
+  top: 56px;
+  width: 244px;
+  padding: 10px 12px 11px;
+  background: linear-gradient(170deg, rgba(16, 21, 30, 0.94) 0%, rgba(10, 14, 20, 0.97) 100%);
   border: 2px solid var(--brass-bright);
-  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.8), 0 0 24px rgba(242, 207, 131, 0.22);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8), 0 0 22px rgba(242, 207, 131, 0.24);
 }
 
 .victory-badge {
   display: inline-block;
-  padding: 3px 9px;
+  padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(63, 201, 164, 0.2);
+  background: rgba(63, 201, 164, 0.22);
   border: 1px solid var(--emerald-glow);
   color: #b7ffea;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+
+.victory-title {
+  font-size: 15.5px;
   margin-bottom: 6px;
 }
 
 .victory-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin: 10px 0;
+  gap: 5px;
+  margin: 6px 0;
 }
 
 .victory-stat-box {
-  padding: 7px 6px;
-  border-radius: 7px;
-  background: rgba(25, 32, 45, 0.85);
+  padding: 4px 4px;
+  border-radius: 6px;
+  background: rgba(25, 32, 45, 0.88);
   border: 1px solid rgba(201, 154, 73, 0.38);
   text-align: center;
 }
@@ -787,27 +830,33 @@ html, body {
 .stat-val {
   display: block;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--brass-bright);
 }
 
 .stat-lbl {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 8px;
   color: var(--text-muted);
 }
 
 .victory-checklist {
   list-style: none;
   padding: 0;
-  margin: 8px 0 10px;
-  font-size: 12px;
+  margin: 5px 0 6px;
+  font-size: 11px;
   color: #dcefe8;
 }
 
 .victory-checklist li {
-  padding: 3px 0;
+  padding: 1.5px 0;
+}
+
+.victory-btn {
+  padding: 6px 10px;
+  margin-top: 2px;
+  font-size: 11px;
 }
 
 /* Bottom Obsidian-and-Brass Inventory & Chronicle Dock (80px exact) */
@@ -889,7 +938,7 @@ html, body {
 
 .inv-slot.is-empty {
   cursor: default;
-  opacity: 0.46;
+  opacity: 0.52;
   border-style: dashed;
 }
 

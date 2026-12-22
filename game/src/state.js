@@ -1,13 +1,5 @@
-// Reactive state container and deterministic ?shot=1..4 preset hydration for The Nocturne Observatory.
-
-export const TARGET_KEYPAD_CODE = '4738';
-export const TARGET_ASTROLABE_DEGREES = Object.freeze({
-  outer: 240,  // Luna azimuth (WSW on Desk Celestial Chart)
-  middle: 120, // Solis perihelion (Brass Orrery & IV Clock Hand)
-  inner: 60,   // Umbra syzygy (Luna - 180 deg = 60 deg)
-});
-
-export function createInitialRoomState(nowMs = Date.now()) {
+// Reactive room state & deterministic shot presets.
+export function createRoomState(nowMs = Date.now()) {
   return {
     startedAtMs: nowMs,
     elapsedSeconds: 0,
@@ -45,13 +37,13 @@ export function createInitialRoomState(nowMs = Date.now()) {
       inner: 300,
       selectedRing: 'outer',
     },
-    activeInspector: null, // null | { type: 'clue' | 'keypad' | 'astrolabe' | 'victory', payload?: any }
+    activeInspector: null,
     chronicle:
       'Three celestial seals bar the Solstice Vault (MDCCCXCVII). Every instrument in this chamber answers another.',
   };
 }
 
-let state = createInitialRoomState();
+let state = createRoomState();
 const listeners = new Set();
 
 export function getRoomState() {
@@ -74,7 +66,7 @@ export function updateRoomState(patchOrUpdater) {
 }
 
 export function resetRoomState(nowMs = Date.now()) {
-  state = createInitialRoomState(nowMs);
+  state = createRoomState(nowMs);
   for (const fn of listeners) fn(state);
   return state;
 }
@@ -133,13 +125,10 @@ export function unlockSeal(sealKey, chronicleMessage, nowMs = Date.now()) {
 }
 
 export function applyShotState(shotParam, nowMs = Date.now()) {
-  const base = createInitialRoomState(nowMs);
+  const base = createRoomState(nowMs);
 
   if (shotParam === '1' || shotParam === 'start') {
-    state = {
-      ...base,
-      elapsedSeconds: 14,
-    };
+    state = { ...base, elapsedSeconds: 14 };
   } else if (shotParam === '2' || shotParam === 'keypad') {
     state = {
       ...base,
@@ -187,12 +176,7 @@ export function applyShotState(shotParam, nowMs = Date.now()) {
       usedArtifacts: ['brass_key', 'astrolabe_ring', 'gilded_pointer'],
       equippedArtifactId: 'alignment_plate',
       keypadInput: '4738',
-      astrolabe: {
-        outer: 240,
-        middle: 120,
-        inner: 30,
-        selectedRing: 'inner',
-      },
+      astrolabe: { outer: 240, middle: 120, inner: 30, selectedRing: 'inner' },
       activeInspector: { type: 'astrolabe' },
       chronicle:
         'Outer Luna (240°) and Middle Solis (120°) locked in detent. Deduce Inner Umbra (Luna − 180°) to unseal the vault.',
@@ -225,15 +209,10 @@ export function applyShotState(shotParam, nowMs = Date.now()) {
       usedArtifacts: ['brass_key', 'astrolabe_ring', 'gilded_pointer'],
       equippedArtifactId: null,
       keypadInput: '4738',
-      astrolabe: {
-        outer: 240,
-        middle: 120,
-        inner: 60,
-        selectedRing: 'inner',
-      },
+      astrolabe: { outer: 240, middle: 120, inner: 60, selectedRing: 'inner' },
       activeInspector: { type: 'victory' },
       chronicle:
-        'Syzygy achieved (240° · 120° · 60°)! All three golden vault bolts retract — the Solstice Dawn awaits beyond.',
+        'Syzygy achieved (240° · 120° · 60°)! Both bronze vault leaves swing open onto the Solstice Dawn balcony.',
     };
   } else {
     return null;

@@ -1,25 +1,8 @@
-// Main bootstrap, keyboard controller, and 60fps loop for The Nocturne Observatory.
-
-import {
-  applyShotState,
-  getRoomState,
-  resetRoomState,
-  subscribeState,
-  updateRoomState,
-} from './state.js';
-import { renderDiegeticRoomSvg } from './clockAndSkylight.js';
-import { handleInventorySlotAction, renderInventoryDock } from './inventory.js';
-import { requestStalledHint } from './hints.js';
-import { soundEngine } from './audio.js';
-import { AtmosphereRenderer } from './atmosphere.js';
-import { inspectHotspot } from './puzzles.js';
-import { handleKeypadKeydown } from './starKeypad.js';
-import { handleAstrolabeKeydown } from './astrolabeDial.js';
-import { UIController } from './ui.js';
-
-export function bootNocturneObservatory() {
+// Bootstraps loop, keyboard controls & shot presets.
+export function bootObservatory() {
   const elements = {
     backdropClosed: document.getElementById('room-backdrop-closed'),
+    vaultPortalWindow: document.getElementById('vault-portal-window'),
     backdropOpen: document.getElementById('room-backdrop-open'),
     roomOverlaySvg: document.getElementById('room-overlay-svg'),
     atmosphereCanvas: document.getElementById('atmosphere-canvas'),
@@ -48,7 +31,7 @@ export function bootNocturneObservatory() {
 
   const triggerEscapePulses = () => {
     atmosphere.triggerSealPulseWave(0.5, 0.52, 'rgba(255, 224, 140, 0.92)');
-    atmosphere.triggerSealPulseWave(0.58, 0.48, 'rgba(80, 239, 184, 0.85)');
+    atmosphere.triggerSealPulseWave(0.5, 0.26, 'rgba(80, 239, 184, 0.85)');
   };
 
   const handleReset = () => {
@@ -64,9 +47,11 @@ export function bootNocturneObservatory() {
     onReset: handleReset,
   });
 
-  // Backdrop click outside an inspector card closes non-victory inspectors
   elements.inspectorLayer.addEventListener('click', (ev) => {
-    if (ev.target === elements.inspectorLayer && getRoomState().activeInspector?.type !== 'victory') {
+    if (
+      ev.target === elements.inspectorLayer &&
+      getRoomState().activeInspector?.type !== 'victory'
+    ) {
       ui.closeInspector();
     }
   });
@@ -89,7 +74,7 @@ export function bootNocturneObservatory() {
   elements.btnReset.addEventListener('click', handleReset);
 
   const renderAll = (currentState) => {
-    renderDiegeticRoomSvg(elements.roomOverlaySvg, currentState);
+    renderRoomScene(elements.roomOverlaySvg, currentState);
     renderInventoryDock(
       elements.inventorySlots,
       elements.equippedIndicator,
@@ -101,7 +86,6 @@ export function bootNocturneObservatory() {
 
   subscribeState(renderAll);
 
-  // Deterministic ?shot=1|2|3|4 preset hydration for real in-browser screenshot verification
   const params = new URLSearchParams(window.location.search);
   const shotParam = params.get('shot');
   const lockTimer = Boolean(shotParam);
@@ -112,7 +96,6 @@ export function bootNocturneObservatory() {
 
   bindKeyboardShortcuts(ui, triggerSealPulse, triggerEscapePulses, handleReset);
 
-  // 1-second chronicle clock tick (paused when deterministic ?shot= preset is active)
   if (!lockTimer) {
     setInterval(() => {
       const cur = getRoomState();
@@ -128,6 +111,20 @@ export function bootNocturneObservatory() {
   };
   requestAnimationFrame(runAnimationLoop);
 }
+
+import {
+  applyShotState,
+  getRoomState,
+  resetRoomState,
+  subscribeState,
+  updateRoomState,
+} from './state.js';
+import { AtmosphereRenderer, renderRoomScene } from './roomScene.js';
+import { requestStalledHint, soundEngine } from './hintsAndAudio.js';
+import { inspectHotspot } from './puzzles.js';
+import { handleKeypadKeydown } from './keypad.js';
+import { handleAstrolabeKeydown } from './astrolabe.js';
+import { handleInventorySlotAction, renderInventoryDock, UIController } from './ui.js';
 
 export function bindKeyboardShortcuts(ui, onSealPulse, onVaultEscaped, onReset) {
   window.addEventListener('keydown', (event) => {
@@ -173,4 +170,4 @@ export function bindKeyboardShortcuts(ui, onSealPulse, onVaultEscaped, onReset) 
   });
 }
 
-bootNocturneObservatory();
+bootObservatory();
